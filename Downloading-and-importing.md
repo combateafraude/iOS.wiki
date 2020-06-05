@@ -41,7 +41,7 @@ pod '<framework_name>', '~> <version>'
 Example:
 
 ``` Ruby
-source 'https://github.com/combateafraude/Mobile.git'
+source 'https://github.com/combateafraude/iOS.git'
 
 target 'TestApp' do
   use_frameworks!
