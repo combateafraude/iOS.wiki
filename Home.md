@@ -20,4 +20,4 @@ Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./
 
 ### Update - May 25,2020
 
-- Changed: release the stable 1.0.0 versions
+- Release: released the stable 1.0.0 versions of all frameworks
