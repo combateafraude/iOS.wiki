@@ -10,7 +10,6 @@ Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./
 
 ## Release notes
 
-***
 
 ### Update - June 09,2020
 
