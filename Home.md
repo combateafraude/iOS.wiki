@@ -13,6 +13,7 @@ Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./
 
 ### Update - June 09,2020
 
+- Changed: the source of the podspecs from `source 'https://github.com/combateafraude/Mobile.git'` to `source 'https://github.com/combateafraude/iOS.git'`
 - Fix: Fixed bug that caused .ipa generation to fail in all versions 1.0.0 of the frameworks
 - Release: ActiveFaceLiveness version 1.0.1 released
   - Improvements in detecting face movements
