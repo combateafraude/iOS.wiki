@@ -24,7 +24,8 @@ To start the `ActiveFaceLivenessController`, first you need to create a `ActiveF
 let activeFaceLivenessConfiguration = ActiveFaceLivenessBuilder(apiToken: "API_TOKEN")
     .setNumberOfSteps(numberOfSteps: 4) //deafult is 3    
     .setActionTimeOut(seconds: 10) //default is 10
-    .setRequestTimeout(seconds: 15) //default is 15        
+    .setRequestTimeout(seconds: 15) //default is 15  
+    .setHasSound(hasSound: false)  //default is true    
     .build()
 ```
 
