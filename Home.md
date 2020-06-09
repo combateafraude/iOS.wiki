@@ -9,3 +9,15 @@ Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./
 | DeviceAuthenticator     |                         soon                         |
 
 ## Release notes
+
+***
+
+### Update - June 09,2020
+
+- Fix: Fixed bug that caused .ipa generation to fail in all versions 1.0.0 of the frameworks
+- Release: ActiveFaceLiveness version 1.0.1 released
+  - Improvement: Improvements in detecting face movements
+
+### Update - May 25,2020
+
+- Changed: release the stable 1.0.0 versions
