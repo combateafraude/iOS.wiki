@@ -46,10 +46,10 @@ public init(document: Document, stepLabel: String?, illustration: UIImage?, audi
 | `document:Document`       | Yes | Sets which document will be scanned in the correspondent step | |
 | `stepLabel:String?`       | No  | Sets the String label that will be shown in the bottom of screen |"Documento"|
 | `illustration:UIImage?`   | No  | Sets the illustration that will be shown in the popup | An CPF illustration |
-| `audio:URL?`              | No | Sets the audio that will be played in the start of step [Example](Example-for-get-the-audio-URL) | An audio that says "Documento"|
+| `audio:URL?`              | No | Sets the audio that will be played in the start of step [Example](**Example-for-get-the-audio-URL) | An audio that says "Documento"|
 | `notFoundMessage:String?` | No | Sets the String label that will be shown when the user aim the camera to anything except any document | "Documento não encontrado" | 
 
-Example for get the audio URL
+**Example for get the audio URL**
 
 ``` swift
 let bundle = Bundle.init(for: type(of: self))
