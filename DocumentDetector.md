@@ -26,16 +26,28 @@ let documentDetectorConfiguration = DocumentDetectorBuilder(apiToken: "API_TOKEN
     .build()
 ```
 
-| Parameter | Required | Description |
+|Parameter | Required |Description |
 | --------- | -------- | ----------- |
 | [mobile_token](https://github.com/combateafraude/iOS/wiki/Mobile-Token) | Yes | The token associated with your CAF account |
-| setDocumentDetectorFlow(flow :[DocumentDetectorStep]) | Yes | Sets the array of documents to capture. Can be DocumentDetectorBuilder.CNH_FLOW, DocumentDetectorBuilder.RG_FLOW or any custom flow |
-| showPopup(show: Bool) | No | Shows/hides the document popup that helps the client |
-| setHasSound(hasSound: Bool) | No | Enables/disables the sound and sound icon|
+| `setDocumentDetectorFlow(flow :[DocumentDetectorStep])` | Yes | Sets the array of documents to capture. Can be DocumentDetectorBuilder.CNH_FLOW, DocumentDetectorBuilder.RG_FLOW or any custom flow |
+| `showPopup(show: Bool)` | No | Shows/hides the document popup that helps the client |
+| `setHasSound(hasSound: Bool)` | No | Enables/disables the sound and sound icon|
+| `setRequestTimeout(seconds: TimeInterval)` | No | Sets the server request timeout. The default is 15 seconds | 
 
+The `DocumentDetectorStep` constructor has the following structure:
 
+``` swfit
+public init(document: Document, stepLabel: String?, illustration: UIImage?, audio: URL?, notFoundMessage: String?)
+```
+| Parameter | Required | Description | Default | 
+| --------- | -------- | ----------- | ------- |
+| `document: Document`     | Yes | Sets which document will be scanned in the correspondent step | |
+| `stepLabel: String?`     | No  | Sets the String label that will be shown in the bottom of screen | "Documento" |
+| `illustration: UIImage?` | No  | Sets the illustration that will be shown in the popup | An CPF illustration |
+| `audio: URL?`            | No | Sets the audio that will be played in the start of step | An audio that says "Documento" |
+| `notFoundMessage: String?` | No | Sets the String label that will be shown when the user aim the camera to anything except any document | "Documento não encontrado" | 
 
-You need to get an API token to instantiate the Builder class and need to call setDocumentType(). The setRequestTimeout() method indicates what timeout do you need for the CAF's server call. The setHasSound method indicate if DocumentDetectorController has sound enabled. After that, you can start the `DocumentDetectorController` by passing this object by parameter in the constructor:
+After that, you can start the `DocumentDetectorController` by passing this object by parameter in the constructor:
 
 ``` swift
 let scannerVC = DocumentDetectorController(documentDetectorConfiguration: documentDetectorConfiguration)
@@ -55,11 +67,7 @@ class YouController: UIViewController, DocumentDetectorControllerDelegate{
         //The result variable contains the data obtained
     }
     
-    func documentDetectionControllerDidCancel(_ scanner: DocumentDetectorController) {
-        //Called when the process was canceled by the user
-    }
-    
-    func documentDetectionController(_ scanner: DocumentDetectorController, didFailWithError error:  DocumentDetector.SDKFailure) {
+    func documentDetectionControllerDidCancel(_ scanner: DocumentDetectorController) {func documentDetectionController(_ scanner: DocumentDetectorController, didFailWithError error: SDKFailure) {
         //Called when the process terminate with an error
         //The error variable contains info about error
     }
