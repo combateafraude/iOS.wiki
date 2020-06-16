@@ -27,8 +27,12 @@ let documentDetectorConfiguration = DocumentDetectorBuilder(apiToken: "API_TOKEN
 ```
 
 | Parameter | Required | Description |
-|---|---|---|
+| --------- | -------- | ----------- |
+| mobile_token | Yes | The token associated with your CAF account |
 | setDocumentDetectorFlow(flow :[DocumentDetectorStep]) | Yes | Sets the array of documents to capture. Can be DocumentDetectorBuilder.CNH_FLOW, DocumentDetectorBuilder.RG_FLOW or any custom flow |
+| showPopup(show: Bool)                                 | Yes | Shows/hides the document popup that helps the client |
+
+
 
 You need to get an API token to instantiate the Builder class and need to call setDocumentType(). The setRequestTimeout() method indicates what timeout do you need for the CAF's server call. The setHasSound method indicate if DocumentDetectorController has sound enabled. After that, you can start the `DocumentDetectorController` by passing this object by parameter in the constructor:
 
