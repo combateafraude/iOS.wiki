@@ -36,16 +36,18 @@ let documentDetectorConfiguration = DocumentDetectorBuilder(apiToken: "API_TOKEN
 
 The `DocumentDetectorStep` constructor has the following structure:
 
-``` swfit
-public init(document: Document, stepLabel: String?, illustration: UIImage?, audio: URL?, notFoundMessage: String?)
+``` swift 
+public init(document: Document, stepLabel: String?, illustration: UIImage?, audio: URL?, notFoundMessage: String?){
+}
 ```
+
 | Parameter | Required | Description | Default | 
 | --------- | -------- | ----------- | ------- |
-| `document: Document`     | Yes | Sets which document will be scanned in the correspondent step | |
-| `stepLabel: String?`     | No  | Sets the String label that will be shown in the bottom of screen | "Documento" |
-| `illustration: UIImage?` | No  | Sets the illustration that will be shown in the popup | An CPF illustration |
-| `audio: URL?`            | No | Sets the audio that will be played in the start of step | An audio that says "Documento" |
-| `notFoundMessage: String?` | No | Sets the String label that will be shown when the user aim the camera to anything except any document | "Documento não encontrado" | 
+| `document:Document`       | Yes | Sets which document will be scanned in the correspondent step | |
+| `stepLabel:String?`       | No  | Sets the String label that will be shown in the bottom of screen |"Documento"|
+| `illustration:UIImage?`   | No  | Sets the illustration that will be shown in the popup | An CPF illustration |
+| `audio:URL?`              | No | Sets the audio that will be played in the start of step | An audio that says "Documento"|
+| `notFoundMessage:String?` | No | Sets the String label that will be shown when the user aim the camera to anything except any document | "Documento não encontrado" | 
 
 After that, you can start the `DocumentDetectorController` by passing this object by parameter in the constructor:
 
@@ -76,20 +78,15 @@ class YouController: UIViewController, DocumentDetectorControllerDelegate{
 
 ```
 
-The `DocumentDetectorResult` class,  has a Capture for documentFront and other for documentBack, where each Capture has the `UIImage` of the document and the float confidence value of the detected image. For example, if you start a DocumentDetectorController with the CNH DocumentDetectorType, the DocumentDetectorResult object will contains the the front CNH image and the confidence for that capture and the back CNH image and confidence for that capture.
+The `DocumentDetectorResult` class has the following fields:
 
-``` swift
-public class DocumentDetectorResult: NSObject {
-    public var documentDetectorType: DocumentDetectorType!;
-    public var captureFront: Capture!;
-    public var captureBack: Capture!;
-}
-```
+| Field | Description |
+| ----- | ----------- | 
+| ` captures:[Capture]` | The array of document captures. It will be the same length of flow passed by parameter |
 
-``` swift
-public class Capture: NSObject{
-    public var image = UIImage()
-    public var confidence = Float()
-}
+The `Capture` class has the following fields:
 
-```
+| Field | Description |
+| ----- | ----------- | 
+| `image: UIImage` | The image of document |
+| `missedAttemps:Int` | Value that counts each wrong document aimed by user |
