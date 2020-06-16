@@ -18,15 +18,17 @@ Privacy - Camera Usage Description
 
 ## Usage
 
-To start the `DocumentDetectorController`, first you need to create a DocumentDetectorConfiguration object:
+To start the `DocumentDetectorController`, first you need to create a `DocumentDetectorConfiguration` object:
 
 ``` swift
 let documentDetectorConfiguration = DocumentDetectorBuilder(apiToken: "API_TOKEN")
-    .setDocumentType(documentType: DocumentDetectorType.RG) //required
-    .setRequestTimeout(seconds: 15) //the default is 15 seconds
-    .setHasSound(hasSound: false) //the default is true
+    // see the table below
     .build()
 ```
+
+| Parameter | Required | Description |
+|---|---|---|
+| setDocumentDetectorFlow(flow :[DocumentDetectorStep]) | Yes | Sets the array of documents to capture. Can be DocumentDetectorBuilder.CNH_FLOW, DocumentDetectorBuilder.RG_FLOW or any custom flow |
 
 You need to get an API token to instantiate the Builder class and need to call setDocumentType(). The setRequestTimeout() method indicates what timeout do you need for the CAF's server call. The setHasSound method indicate if DocumentDetectorController has sound enabled. After that, you can start the `DocumentDetectorController` by passing this object by parameter in the constructor:
 
