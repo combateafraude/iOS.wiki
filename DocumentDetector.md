@@ -30,7 +30,8 @@ let documentDetectorConfiguration = DocumentDetectorBuilder(apiToken: "API_TOKEN
 | --------- | -------- | ----------- |
 | mobile_token | Yes | The token associated with your CAF account |
 | setDocumentDetectorFlow(flow :[DocumentDetectorStep]) | Yes | Sets the array of documents to capture. Can be DocumentDetectorBuilder.CNH_FLOW, DocumentDetectorBuilder.RG_FLOW or any custom flow |
-| showPopup(show: Bool)                                 | Yes | Shows/hides the document popup that helps the client |
+| showPopup(show: Bool) | No | Shows/hides the document popup that helps the client |
+| setHasSound(hasSound: Bool) | No | Enables/disables the sound and sound icon|
 
 
 
