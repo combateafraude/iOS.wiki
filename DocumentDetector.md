@@ -28,7 +28,7 @@ let documentDetectorConfiguration = DocumentDetectorBuilder(apiToken: "API_TOKEN
 
 | Parameter | Required | Description |
 | --------- | -------- | ----------- |
-| mobile_token | Yes | The token associated with your CAF account |
+| [mobile_token](https://github.com/combateafraude/iOS/wiki/Mobile-Token) | Yes | The token associated with your CAF account |
 | setDocumentDetectorFlow(flow :[DocumentDetectorStep]) | Yes | Sets the array of documents to capture. Can be DocumentDetectorBuilder.CNH_FLOW, DocumentDetectorBuilder.RG_FLOW or any custom flow |
 | showPopup(show: Bool) | No | Shows/hides the document popup that helps the client |
 | setHasSound(hasSound: Bool) | No | Enables/disables the sound and sound icon|
