@@ -69,10 +69,14 @@ class YouController: UIViewController, DocumentDetectorControllerDelegate{
         //The result variable contains the data obtained
     }
     
-    func documentDetectionControllerDidCancel(_ scanner: DocumentDetectorController) {func documentDetectionController(_ scanner: DocumentDetectorController, didFailWithError error: SDKFailure) {
+    func documentDetectionControllerDidCancel(_ scanner: DocumentDetectorController) {
+        // Called when the user cancel
+    }
+
+   func documentDetectionController(_ scanner: DocumentDetectorController, didFailWithError error: SDKFailure) {
         //Called when the process terminate with an error
         //The error variable contains info about error
-    }
+   }
 
 }
 
