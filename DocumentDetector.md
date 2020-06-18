@@ -34,7 +34,7 @@ let documentDetectorConfiguration = DocumentDetectorBuilder(apiToken: "API_TOKEN
 | `showPopup(show: Bool)` | No | Shows/hides the document popup that helps the client |
 | `setHasSound(hasSound: Bool)` | No | Enables/disables the sound and sound icon|
 | `setRequestTimeout(seconds: TimeInterval)` | No | Sets the server request timeout. The default is 15 seconds | 
-| `setLayout(layout: DocumentDetectorLayout)`| NO | Sets some layout options to customize the screen [Example](#Customizing layout) |
+| `setLayout(layout: DocumentDetectorLayout)`| NO | Sets some layout options to customize the screen [Example](#Customizing-layout) |
 | `showStepLabel(show: Bool)`| NO | Show/hides the step label |
 | `showStatusLabel(show: Bool)`| NO | Show/hides the status label |
 
