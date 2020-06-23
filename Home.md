@@ -2,22 +2,26 @@ Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./
 
 |           SDK           |                        Framework                        |
 | ----------------------- | ------------------------------------------------------- |
-| DocumentDetector        | `pod 'DocumentDetector', '~> 1.0.2'` |
+| DocumentDetector        | `pod 'DocumentDetector', '~> 1.0.3'` |
 | PassiveFaceLiveness     | `pod 'PassiveFaceLiveness', '~> 1.0.0'` |
-| ActiveFaceLiveness      | `pod 'ActiveFaceLiveness', '~> 1.0.1'` |
+| ActiveFaceLiveness      | `pod 'ActiveFaceLiveness', '~> 1.0.2'` |
 | FaceAuthenticator       | `pod 'FaceAuthenticator', '~> 1.0.0'` |
 | DeviceAuthenticator     |                         soon                         |
 
 ## Release notes
 
-### Update - June 18,2020
+### Update - June 23, 2020
+
+- Bug correction
+
+### Update - June 18, 2020
 
 - **Release**: release the DocumentDetector **1.0.2** version
   - **Added**: parameter .setLayout() in DocumentDetectorBuilder, you can now customize some layout options of the document detection screen.
   - **Added**: parameter .showStatusLabel() in DocumentDetectorBuilder
   - **Added**: parameter .showStepLabel() in DocumentDetectorBuilder
 
-### Update - June 16,2020
+### Update - June 16, 2020
 
 - **Release**: release the DocumentDetector **1.0.1** version
   - **Improved**: DocumentDetector recognition speed by 350% reduced size of sdk.
@@ -26,7 +30,7 @@ Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./
   - **Added**: support to other documents in DocumentDetector, like Registro Nacional de Estrangeiros (RNE), Carteira de Identidade de Advogado (OAB) and Identidade Militar.
   - **Added**: parameter .showPopup() in DocumentDetectorBuilder.
 
-### Update - June 09,2020
+### Update - June 09, 2020
 
 - **Changed**: the source of the podspecs from `source 'https://github.com/combateafraude/Mobile.git'` to `source 'https://github.com/combateafraude/iOS.git'`
 - **Fix**: Fixed bug that caused .ipa generation to fail in all versions 1.0.0 of the frameworks
