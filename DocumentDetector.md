@@ -90,7 +90,8 @@ The `DocumentDetectorResult` class has the following fields:
 
 | Field | Description |
 | ----- | ----------- | 
-| ` captures:[Capture]` | The array of document captures. It will be the same length of flow passed by parameter |
+| `captures:[Capture]` | The array of document captures. It will be the same length of flow passed by parameter |
+| `type: String` | The read documentType (`rg`, `rg_new`, `cnh`) in case of common flow. This field is filled considering the label of the first document read. If you set a custom flow like DocumentDetectorBuilder.CNH_FLOW, DocumentDetectorBuilder.RG_FLOW, the type will be 'cnh', referent of the first document read. | 
 
 The `Capture` class has the following fields:
 
@@ -98,6 +99,7 @@ The `Capture` class has the following fields:
 | ----- | ----------- | 
 | `image: UIImage` | The image of document |
 | `missedAttemps:Int` | Value that counts each wrong document aimed by user |
+| `scannedLabel :String` | The scanned label of the document. Will be one of these: `["cnh_back", "cnh_front", "cnh_full", "generic", "rg_back", "rg_front", "rg_full"", "rg_new_back", "rg_new_front", "rg_new_full"]`|
 
 ## Examples
 
