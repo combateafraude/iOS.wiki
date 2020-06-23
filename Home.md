@@ -11,8 +11,11 @@ Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./
 ## Release notes
 
 ### Update - June 23, 2020
-
-- Bug correction
+- **Release**: release the DocumentDetector **1.1.0** version
+  - **Added** a type field in DocumentDetectorResult that says what type of document was scanned (rg, rg_new or cnh)
+  - **Added** a field in Capture that says what type of document was scanned (e.g. rg_back, rg_new_back)
+- **Release**: release the DocumentDetector **1.0.3** version
+  - Bug correction
 
 ### Update - June 18, 2020
 
