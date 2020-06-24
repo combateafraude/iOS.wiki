@@ -1,5 +1,7 @@
 Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./Downloading-and-importing)!
 
+## Latest SDK versions
+
 |           SDK           |                        Framework                        |
 | ----------------------- | ------------------------------------------------------- |
 | DocumentDetector        | `pod 'DocumentDetector', '~> 1.1.0'` |
