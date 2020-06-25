@@ -7,19 +7,23 @@ Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./
 | DocumentDetector        | `pod 'DocumentDetector', '~> 1.1.0'` |
 | PassiveFaceLiveness     | `pod 'PassiveFaceLiveness', '~> 1.1.0'` |
 | ActiveFaceLiveness      | `pod 'ActiveFaceLiveness', '~> 1.0.2'` |
-| FaceAuthenticator       | `pod 'FaceAuthenticator', '~> 1.0.0'` |
+| FaceAuthenticator       | `pod 'FaceAuthenticator', '~> 1.1.0'` |
 | DeviceAuthenticator     |                         soon                         |
 
 ## Release notes
 
 ### Update - June 25, 2020
-- **Release**: release the PassiveFaceLiveness **1.1.0** version
+- **Release**: FaceAuthenticator **1.1.0**
+  - **Added**: parameter .setLayout() in FaceAuthenticatorBuilder, you can now customize some layout options.
+  - **Added**: parameter .showStatusLabel() in FaceAuthenticatorBuilder
+  - **Added**: parameter .showStepLabel() in FaceAuthenticatorBuilder
+- **Release**: PassiveFaceLiveness **1.1.0**
   - **Added**: parameter .setLayout() in PassiveFaceLivenessBuilder, you can now customize some layout options.
   - **Added**: parameter .showStatusLabel() in PassiveFaceLivenessBuilder
   - **Added**: parameter .showStepLabel() in PassiveFaceLivenessBuilder
 
 ### Update - June 23, 2020
-- **Release**: release the DocumentDetector **1.1.0** version
+- **Release**: DocumentDetector **1.1.0**
   - **Added** a type field in DocumentDetectorResult that says what type of document was scanned (rg, rg_new or cnh)
   - **Added** a field in Capture that says what type of document was scanned (e.g. rg_back, rg_new_back)
 - **Release**: release the DocumentDetector **1.0.3** version
@@ -27,14 +31,14 @@ Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./
 
 ### Update - June 18, 2020
 
-- **Release**: release the DocumentDetector **1.0.2** version
+- **Release**: DocumentDetector **1.0.2**
   - **Added**: parameter .setLayout() in DocumentDetectorBuilder, you can now customize some layout options of the document detection screen.
   - **Added**: parameter .showStatusLabel() in DocumentDetectorBuilder
   - **Added**: parameter .showStepLabel() in DocumentDetectorBuilder
 
 ### Update - June 16, 2020
 
-- **Release**: release the DocumentDetector **1.0.1** version
+- **Release**: DocumentDetector **1.0.1**
   - **Improved**: DocumentDetector recognition speed by 350% reduced size of sdk.
   - **Changed**: constructor of DocumentDetector. Now you can start it with your own flow!
   - **Removed**: the .setConfidence() parameter in DocumentDetectorBuilder. There is no reason to allow the user to edit it.
