@@ -3,6 +3,7 @@
 * [Module details](#module-details)
 * [Required permissions](#required-permissions)
 * [Usage](#usage)
+* [Examples](#examples)
 
 ## Module details
 
