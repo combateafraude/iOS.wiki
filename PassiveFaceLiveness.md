@@ -22,10 +22,18 @@ To start the `PassiveFaceLivenessController`, first you need to create a `Passiv
 
 ``` swift
 let passiveFacelivenessConfiguration = PassiveFaceLivenessBuilder(apiToken: "API_TOKEN")
+    // see the table below
     .build()
 ```
-
-You need to get an API token to instantiate the Builder class. 
+|Parameter | Required |Description |
+| --------- | -------- | ----------- |
+| [mobile_token](https://github.com/combateafraude/iOS/wiki/Mobile-Token) | Yes | The token associated with your CAF account |
+| `setHasSound(hasSound: Bool)` | No | Enables/disables the sound and sound icon|
+| `setRequestTimeout(seconds: TimeInterval)` | No | Sets the server request timeout. The default is 15 seconds | 
+| `setLayout(layout: PassiveFaceLivenessLayout)`| NO | Sets some layout options to customize the screen. [Example](#Customizing-layout) |
+| `showStepLabel(show: Bool)`| NO | Show/hides the step label |
+| `showStatusLabel(show: Bool)`| NO | Show/hides the status label |
+ 
 After that, you can start the `PassiveFaceLivenessController` by passing this object by parameter in the constructor:
 
 ``` swift
@@ -60,12 +68,36 @@ class YouController: UIViewController, PassiveFaceLivenessControllerDelegate{
 }
 ```
 
-The `PassiveFaceLivenessResult` object has three parameters: UIImage image, String imageUrl and the missedAttemps counter.
+The `PassiveFaceLivenessResult` class has the following fields:
 
-``` swift
-public class PassiveFaceLivenessResult: NSObject{
-    public var image: UIImage!
-    public var imageUrl: String!
-    public var missedAttemps: Int!    
-}
+| Field | Description |
+| ----- | ----------- | 
+| `image: UIImage` | The image of selfie. |
+| `imageUrl: String` | The URL of selfie that are storaged in cloud. It only exists cause the SDK already upload the image, so, you don't need to upload it in your side if you don't want | 
+| `missedAttemps: Int` | Value that counts each spoofing tried by user |
+
+## Examples
+
+#### Customizing layout
+
+You can customize your layout creating an `PassiveFaceLivenessLayout` and passing it to the builder.
+
+```swift
+let layout = PassiveFaceLivenessLayout()
+
+layout.changeMaskImages(
+    greenMask: UIImage(named: "my_green_mask"),
+    whiteMask: UIImage(named: "my_white_mask"),
+    redMask: UIImage(named: "my_red_mask"))
+        
+layout.changeSoundImages(soundOn: UIImage(named: "my_sound_on_image"),
+                         soundOff: UIImage(named: "my_sound_off_image"))
+
+layout.closeImage = UIImage(named: "my_close_image")
+
+let passiveFacelivenessConfiguration = PassiveFaceLivenessBuilder(apiToken: "API_TOKEN")
+    .setLayout(layout: layout)
+    .build()
+
 ```
+
