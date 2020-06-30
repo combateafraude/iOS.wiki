@@ -6,11 +6,17 @@ Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./
 | ----------------------- | ------------------------------------------------------- |
 | DocumentDetector        | `pod 'DocumentDetector', '~> 1.1.0'` |
 | PassiveFaceLiveness     | `pod 'PassiveFaceLiveness', '~> 1.1.0'` |
-| ActiveFaceLiveness      | `pod 'ActiveFaceLiveness', '~> 1.0.2'` |
+| ActiveFaceLiveness      | `pod 'ActiveFaceLiveness', '~> 1.1.0'` |
 | FaceAuthenticator       | `pod 'FaceAuthenticator', '~> 1.1.0'` |
 | DeviceAuthenticator     |                         soon                         |
 
 ## Release notes
+
+### Update - June 30, 2020
+- **Release**: ActiveFaceLiveness **1.1.0**
+  - **Added**: parameter .setLayout() in ActiveFaceLivenessBuilder, you can now customize some layout options.
+  - **Added**: parameter .showStatusLabel() in ActiveFaceLivenessBuilder
+  - **Added**: parameter .showStepLabel() in ActiveFaceLivenessBuilder
 
 ### Update - June 25, 2020
 - **Release**: FaceAuthenticator **1.1.0**
