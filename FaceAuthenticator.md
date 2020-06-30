@@ -3,6 +3,7 @@
 * [Module details](#module-details)
 * [Required permissions](#required-permissions)
 * [Usage](#usage)
+* [Examples](#examples)
 
 ## Module details
 
@@ -22,12 +23,19 @@ To start the `FaceAuthenticatorController`, first you need to create a `FaceAuth
 
 ``` swift
 let faceAuthenticatorConfiguration = FaceAuthenticatorBuilder(apiToken: "API_TOKEN")
-    .setCpf(cpf: "00000000000")
-    .setRequestTimeout(seconds: 15)
+    // see the table below
     .build()
 ```
+|Parameter | Required |Description |
+| --------- | -------- | ----------- |
+| [mobile_token](https://github.com/combateafraude/iOS/wiki/Mobile-Token) | Yes | The token associated with your CAF account |
+| `setCpf(cpf: String)` | Yes | Sets the user CPF to server get the registered user selfie to compare|
+| `setHasSound(hasSound: Bool)` | No | Enables/disables the sound and sound icon|
+| `setRequestTimeout(seconds: TimeInterval)` | No | Sets the server request timeout. The default is 15 seconds | 
+| `setLayout(layout: FaceAuthenticatorLayout)`| No | Sets some layout options to customize the screen. [Example](#Customizing-layout) |
+| `showStepLabel(show: Bool)`| No | Show/hides the step label |
+| `showStatusLabel(show: Bool)`| No | Show/hides the status label |
 
-You need to get an API token to instantiate the Builder class and need to call setCpf(). The setRequestTimeout() method indicates what timeout do you need for the CAF's server call.
 After that, you can start the `FaceAuthenticatorController` by passing this object by parameter in the constructor:
 
 ``` swift
@@ -60,10 +68,34 @@ class YouController: UIViewController, FaceAuthenticatorControllerDelegate{
 
 ```
 
-The `FaceAuthenticatorResult` object has only one boolean that indicates if the authentication was a success or not. In other words, if the face registered in the CPF passed in the `FaceAuthenticator` constructor is the same of the read in the `CFFaceAuthController`, the boolean will be true. Otherwise, false.
+The `FaceAuthenticatorResult` class has the following fields:
 
-``` swift
-public class FaceAuthenticatorResult: NSObject{    
-    public var authenticated: Bool!    
-}
+| Field | Description |
+| ----- | ----------- | 
+| `authenticated: Bool` | A boolean that indicates if the user selfie is the same of server-storaged with the correspondent CPF |
+
+## Examples
+
+#### Customizing layout
+
+You can customize your layout creating an `FaceAuthenticatorLayout` and passing it to the builder.
+
+```swift
+let layout = FaceAuthenticatorLayout()
+
+layout.changeMaskImages(
+    greenMask: UIImage(named: "my_green_mask"),
+    whiteMask: UIImage(named: "my_white_mask"),
+    redMask: UIImage(named: "my_red_mask"))
+        
+layout.changeSoundImages(soundOn: UIImage(named: "my_sound_on_image"),
+                         soundOff: UIImage(named: "my_sound_off_image"))
+
+layout.closeImage = UIImage(named: "my_close_image")
+
+let faceAuthenticatorConfiguration = FaceAuthenticatorBuilder(apiToken: "API_TOKEN")
+    .setLayout(layout: layout)
+    .build()
+
 ```
+
