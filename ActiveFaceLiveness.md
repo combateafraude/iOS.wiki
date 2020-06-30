@@ -29,6 +29,8 @@ let activeFaceLivenessConfiguration = ActiveFaceLivenessBuilder(apiToken: "API_T
 |Parameter | Required |Description |
 | --------- | -------- | ----------- |
 | [mobile_token](https://github.com/combateafraude/iOS/wiki/Mobile-Token) | Yes | The token associated with your CAF account |
+| `setNumberOfSteps(numberOfSteps: Int)` | No | Sets the number of steps that your user must do to capture his/her selfie|
+| `setActionTimeOut(seconds: Int)` | No | Sets the time to restart the actions flow for each movement|
 | `setHasSound(hasSound: Bool)` | No | Enables/disables the sound and sound icon|
 | `setRequestTimeout(seconds: TimeInterval)` | No | Sets the server request timeout. The default is 15 seconds | 
 | `setLayout(layout: ActiveFaceLivenessLayout)`| NO | Sets some layout options to customize the screen. [Example](#Customizing-layout) |
