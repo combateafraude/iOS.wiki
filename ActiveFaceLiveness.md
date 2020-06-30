@@ -22,14 +22,19 @@ To start the `ActiveFaceLivenessController`, first you need to create a `ActiveF
 
 ``` swift
 let activeFaceLivenessConfiguration = ActiveFaceLivenessBuilder(apiToken: "API_TOKEN")
-    .setNumberOfSteps(numberOfSteps: 4) //deafult is 3    
-    .setActionTimeOut(seconds: 10) //default is 10
-    .setRequestTimeout(seconds: 15) //default is 15  
-    .setHasSound(hasSound: false)  //default is true    
+    // see the table below   
     .build()
 ```
 
-You need to get an API token to instantiate the Builder class. The setNumberOfSteps() method indicates how many steps do you want to your client do, the setActionTimeout() method indicates the timeout your client has to act each step and the setRequestTimeout() method indicates what timeout do you need for the CAF's server call.
+|Parameter | Required |Description |
+| --------- | -------- | ----------- |
+| [mobile_token](https://github.com/combateafraude/iOS/wiki/Mobile-Token) | Yes | The token associated with your CAF account |
+| `setHasSound(hasSound: Bool)` | No | Enables/disables the sound and sound icon|
+| `setRequestTimeout(seconds: TimeInterval)` | No | Sets the server request timeout. The default is 15 seconds | 
+| `setLayout(layout: ActiveFaceLivenessLayout)`| NO | Sets some layout options to customize the screen. [Example](#Customizing-layout) |
+| `showStepLabel(show: Bool)`| NO | Show/hides the step label |
+| `showStatusLabel(show: Bool)`| NO | Show/hides the status label |
+
 After that, you can start the `ActiveFaceLivenessController` by passing this object by parameter in the constructor:
 
 ``` swift
@@ -60,11 +65,36 @@ class YouController: UIViewController, ActiveFaceLivenessControllerDelegate{
 }
 ```
 
-The `ActiveFaceLivenessResult` object has two parameters: `UIImage image` and the `Float missedAttemps` count.
+The `ActiveFaceLivenessResult` class has the following fields:
 
-``` swift
-public class ActiveFaceLivenessResult: NSObject{
-    public var image: UIImage!
-    public var missedAttemps: Int!        
-}
+| Field | Description |
+| ----- | ----------- | 
+| `image: UIImage` | The image of selfie. |
+| `missedAttemps: Int` | Value that counts each spoofing tried by user |
+
+## Examples
+
+#### Customizing layout
+
+You can customize your layout creating an `PassiveFaceLivenessLayout` and passing it to the builder.
+
+```swift
+let layout = ActiveFaceLivenessLayout()
+
+layout.changeMaskImages(
+    greenMask: UIImage(named: "my_green_mask"),
+    whiteMask: UIImage(named: "my_white_mask"),
+    redMask: UIImage(named: "my_red_mask"))
+        
+layout.changeSoundImages(soundOn: UIImage(named: "my_sound_on_image"),
+                         soundOff: UIImage(named: "my_sound_off_image"))
+
+layout.closeImage = UIImage(named: "my_close_image")
+
+let activeFaceLivenessConfiguration = ActiveFaceLivenessBuilder(apiToken: "API_TOKEN")
+    .setLayout(layout: layout)
+    .build()
+
 ```
+
+
