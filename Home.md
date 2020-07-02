@@ -5,12 +5,17 @@ Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./
 |           SDK           |                        Framework                        |
 | ----------------------- | ------------------------------------------------------- |
 | DocumentDetector        | `pod 'DocumentDetector', '~> 1.1.0'` |
-| PassiveFaceLiveness     | `pod 'PassiveFaceLiveness', '~> 1.1.0'` |
+| PassiveFaceLiveness     | `pod 'PassiveFaceLiveness', '~> 1.2.0'` |
 | ActiveFaceLiveness      | `pod 'ActiveFaceLiveness', '~> 1.1.0'` |
 | FaceAuthenticator       | `pod 'FaceAuthenticator', '~> 1.1.0'` |
 | DeviceAuthenticator     |                         soon                         |
 
 ## Release notes
+
+
+### Update - July 2, 2020
+- **Release**: PassiveFaceLiveness **1.2.0**
+  - **Added**: a String signedResponse in PassiveFaceLivenessResult to know if the server request was modified by third
 
 ### Update - June 30, 2020
 - **Release**: ActiveFaceLiveness **1.1.0**
