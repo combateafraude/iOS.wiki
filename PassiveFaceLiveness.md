@@ -76,6 +76,7 @@ The `PassiveFaceLivenessResult` class has the following fields:
 | `image: UIImage` | The image of selfie. |
 | `imageUrl: String` | The URL of selfie that are storaged in cloud. It only exists cause the SDK already upload the image, so, you don't need to upload it in your side if you don't want | 
 | `missedAttemps: Int` | Value that counts each spoofing tried by user |
+| `signedResponse: String` | A signedResponse that allows you to discover if the server communication was intercepted or not. |
 
 ## Examples
 
