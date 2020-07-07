@@ -73,6 +73,7 @@ The `FaceAuthenticatorResult` class has the following fields:
 | Field | Description |
 | ----- | ----------- | 
 | `authenticated: Bool` | A boolean that indicates if the user selfie is the same of server-storaged with the correspondent CPF |
+| `signedResponse: String` | A signedResponse that allows you to discover if the server communication was intercepted or not. |
 
 ## Examples
 
