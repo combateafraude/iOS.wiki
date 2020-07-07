@@ -16,7 +16,7 @@ Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./
 - **Release**: FaceAuthenticator **1.2.0**
   - **Added**: a String signedResponse in FaceAuthenticatorResult to know if the server request was modified by third
 - **Release**: DocumentDetector **1.2.0**
-  -**Added** a DocumentDetectorBuilder parameter .uploadImages(upload :Bool, imageQuality :CGFloat), desired if you want to upload the images inside the SDK and return its URLs in DocumentDetectorResult
+  - **Added** a DocumentDetectorBuilder parameter .uploadImages(upload :Bool, imageQuality :CGFloat), desired if you want to upload the images inside the SDK and return its URLs in DocumentDetectorResult
 
 ### Update - July 2, 2020
 - **Release**: PassiveFaceLiveness **1.2.0**
