@@ -37,6 +37,7 @@ let documentDetectorConfiguration = DocumentDetectorBuilder(apiToken: "API_TOKEN
 | `setLayout(layout: DocumentDetectorLayout)`| NO | Sets some layout options to customize the screen. [Example](#Customizing-layout) |
 | `showStepLabel(show: Bool)`| NO | Show/hides the step label |
 | `showStatusLabel(show: Bool)`| NO | Show/hides the status label |
+| `uploadImages(upload :Bool, imageQuality :CGFloat)`| NO | Enable the uploads of the document images, returning its URLs in DocumentDetectorResult.Capture.ImageUrl |
 
 The `DocumentDetectorStep` constructor has the following structure:
 
@@ -100,6 +101,7 @@ The `Capture` class has the following fields:
 | `image: UIImage` | The image of document |
 | `missedAttemps:Int` | Value that counts each wrong document aimed by user |
 | `scannedLabel :String` | The scanned label of the document. Will be one of these: `["cnh_back", "cnh_front", "cnh_full", "generic", "rg_back", "rg_front", "rg_full"", "rg_new_back", "rg_new_front", "rg_new_full"]`|
+| `imageUrl :String` | The URL of document uploaded to CAF server. Will be null if you don't set .uploadImages parameter or if the user lost connection while uploading in SDK |
 
 ## Examples
 
