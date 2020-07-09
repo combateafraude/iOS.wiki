@@ -1,14 +1,18 @@
 Welcome to the Combate a Fraude's iOS SDKs wiki! Start the integration [here](./Downloading-and-importing)!
 
+- [First steps](./Downloading-and-importing)
+- [How to generate the mobile token?](./Mobile-Token)
+- [Are the SDKs secure?](./SDK-Security)
+
 ## Latest SDK versions
 
 |           SDK           |                        Framework                        |
 | ----------------------- | ------------------------------------------------------- |
-| DocumentDetector        | `pod 'DocumentDetector', '~> 1.2.0'` |
-| PassiveFaceLiveness     | `pod 'PassiveFaceLiveness', '~> 1.2.0'` |
-| ActiveFaceLiveness      | `pod 'ActiveFaceLiveness', '~> 1.1.0'` |
-| FaceAuthenticator       | `pod 'FaceAuthenticator', '~> 1.2.0'` |
-| DeviceAuthenticator     |                         soon                         |
+| [DocumentDetector](./DocumentDetector) | `pod 'DocumentDetector', '~> 1.2.0'` |
+| [PassiveFaceLiveness](./PassiveFaceLiveness) | `pod 'PassiveFaceLiveness', '~> 1.2.0'` |
+| [ActiveFaceLiveness](./ActiveFaceLiveness) | `pod 'ActiveFaceLiveness', '~> 1.1.0'` |
+| [FaceAuthenticator](./FaceAuthenticator) | `pod 'FaceAuthenticator', '~> 1.2.0'` |
+| [DeviceAuthenticator](./DeviceAuthenticator)     |                         soon                         |
 
 ## Release notes
 
