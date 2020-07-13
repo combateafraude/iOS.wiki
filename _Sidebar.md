@@ -1,1 +1,0 @@
-Still have questions? Please, mail to our [Head of Mobile](mailto:frederico.gassen@combateafraude.com)
